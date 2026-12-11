@@ -1,10 +1,8 @@
 package widder.levelborderrevamped.commands;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 
 public class CommandsRegister {
 
@@ -20,26 +18,38 @@ public class CommandsRegister {
                         .then(Commands.literal("ResetXPbyDeath")
                                 .executes(context ->
                                         ResetXPbyDeath.ResetXPAfterDeathCommand(context,true,false))
-                                .then(Commands.argument("value", BoolArgumentType.bool())
+                                .then(Commands.literal("true")
                                         .executes(context ->
                                                 ResetXPbyDeath.ResetXPAfterDeathCommand(
-                                                        context,false, BoolArgumentType.getBool(context,"value")))))
+                                                        context,false, true)))
+                                .then(Commands.literal("false")
+                                        .executes(context ->
+                                                ResetXPbyDeath.ResetXPAfterDeathCommand(
+                                                        context,false,false))))
 
                         .then(Commands.literal("ResetBorderByDeath")
                                 .executes(context ->
                                         ResetBorderByDeath.ResetBorderByDeathCommand(context,true,false))
-                                .then(Commands.argument("value", BoolArgumentType.bool())
+                                .then(Commands.literal("true")
                                         .executes(context ->
                                                 ResetBorderByDeath.ResetBorderByDeathCommand(
-                                                        context,false,BoolArgumentType.getBool(context,"value")))))
+                                                        context,false, true)))
+                                .then(Commands.literal("false")
+                                        .executes(context ->
+                                                ResetBorderByDeath.ResetBorderByDeathCommand(
+                                                        context,false,false))))
 
                         .then(Commands.literal("EnableMod")
                                 .executes(context ->
                                         EnableMod.EnableModCommand(context,true,false,""))
-                                .then(Commands.argument("value", BoolArgumentType.bool())
+                                .then(Commands.literal("true")
                                         .executes(context ->
                                                 EnableMod.EnableModCommand(
-                                                        context,false,BoolArgumentType.getBool(context,"value"),"")))
+                                                        context,false,true,"")))
+                                .then(Commands.literal("false")
+                                        .executes(context ->
+                                                EnableMod.EnableModCommand(
+                                                        context,false,false,"")))
                                 .then(Commands.literal("confirm")
                                         .executes(context ->
                                                 EnableMod.EnableModCommand(context,false,true,"confirm"))))
@@ -47,34 +57,42 @@ public class CommandsRegister {
                         .then(Commands.literal("OriginalNetherBorder")
                                 .executes(context ->
                                         OriginalNetherBorder.OriginalNetherBorderCommand(context,true,false))
-                                .then(Commands.argument("value",BoolArgumentType.bool())
+                                .then(Commands.literal("true")
                                         .executes(context ->
                                                 OriginalNetherBorder.OriginalNetherBorderCommand(
-                                                        context,false,BoolArgumentType.getBool(context,"value")))))
+                                                        context,false,true)))
+                                .then(Commands.literal("false")
+                                        .executes(context ->
+                                                OriginalNetherBorder.OriginalNetherBorderCommand(
+                                                        context,false,false))))
 
                         .then(Commands.literal("StartSize")
                                 .executes(context ->
                                         StartSize.StartSizeCommand(context,true,0))
-                                .then(Commands.argument("value", IntegerArgumentType.integer(1))
+                                .then(Commands.argument("value", IntegerArgument.integer(1))
                                         .executes(context ->
                                                 StartSize.StartSizeCommand(
-                                                        context,false,IntegerArgumentType.getInteger(context,"value")))))
+                                                        context,false,IntegerArgument.getInteger(context,"value")))))
 
                         .then(Commands.literal("BlocksPerLevel")
                                 .executes(context ->
                                         BlocksPerLevel.BlocksPerLevelCommand(context,true,0))
-                                .then(Commands.argument("value",IntegerArgumentType.integer(1))
+                                .then(Commands.argument("value",IntegerArgument.integer(1))
                                         .executes(context ->
                                                 BlocksPerLevel.BlocksPerLevelCommand(
-                                                        context,false,IntegerArgumentType.getInteger(context,"value")))))
+                                                        context,false,IntegerArgument.getInteger(context,"value")))))
 
                         .then(Commands.literal("AutoExpand")
                                 .executes(context ->
                                         AutoExpand.AutoExpandCommand(context,true,false))
-                                .then(Commands.argument("value", BoolArgumentType.bool())
+                                .then(Commands.literal("true")
                                         .executes(context ->
                                                 AutoExpand.AutoExpandCommand(
-                                                        context,false,BoolArgumentType.getBool(context,"value")))))
+                                                        context,false,true)))
+                                .then(Commands.literal("false")
+                                        .executes(context ->
+                                                AutoExpand.AutoExpandCommand(
+                                                        context,false,false))))
 
                         .then(Commands.literal("Expand")
                                 .executes(context ->
