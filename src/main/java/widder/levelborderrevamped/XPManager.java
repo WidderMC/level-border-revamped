@@ -30,9 +30,6 @@ public class XPManager {
             if (reset) {
                 player.giveExperiencePoints(0);
                 Config.INSTANCE.GlobalXp = 0;
-                if (Config.INSTANCE.ResetBorderByDeath) {
-                    //Muss Hier was hinn?
-                }
             }else {
                 player.giveExperiencePoints(MaxXPInt);
             }
