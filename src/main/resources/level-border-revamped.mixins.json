@@ -9,7 +9,8 @@
 		"GetPortalDestinationMixin",
 		"PortalForceMixin",
 		"EnchanterMixin",
-		"AnvilMixin"
+		"AnvilMixin",
+		"MobsMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
