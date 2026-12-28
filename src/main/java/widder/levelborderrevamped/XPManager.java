@@ -68,7 +68,7 @@ public class XPManager {
 
     private static int totalXPOF(ServerPlayer sender){
         int points = 0;
-        for (int lvl = 0; lvl < sender.experienceProgress; lvl ++) {
+        for (int lvl = 0; lvl < sender.experienceLevel; lvl ++) {
             points += xpNeededFor(lvl);
         }
         return points + Math.round(sender.experienceProgress * xpNeededFor(sender.experienceLevel));
